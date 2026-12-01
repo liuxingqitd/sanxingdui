@@ -1,0 +1,190 @@
+<page-meta page-style="{{detail || photo ? 'overflow: hidden;' : ''}}" />
+<view class="exhibition {{dark ? 'is-dark' : ''}}">
+  <view class="masthead">
+    <view class="masthead-inner">
+      <button class="masthead-brand" bindtap="scrollToTop" aria-label="三星堆，返回顶部">
+        <text class="masthead-seal">蜀</text>
+        <view class="masthead-name">
+          <text>三星堆</text>
+          <text class="masthead-roman">SANXINGDUI</text>
+        </view>
+      </button>
+      <view class="masthead-actions">
+        <button class="icon-button theme-toggle" bindtap="toggleTheme" aria-label="{{dark ? '切换浅色主题' : '切换深色主题'}}">{{dark ? '☀' : '◐'}}</button>
+      </view>
+    </view>
+    <view class="section-nav" aria-label="展览导航">
+      <button wx:for="{{navigation}}" wx:key="id" class="nav-link {{activeSection === item.id ? 'is-active' : ''}}" data-section="{{item.id}}" bindtap="scrollToSection">{{item.label}}</button>
+    </view>
+  </view>
+
+  <view class="section hero">
+    <text class="eyebrow">{{hero.eyebrow}}</text>
+    <view class="hero-title" aria-role="heading">
+      <text wx:for="{{hero.titleLines}}" wx:key="*this">{{item}}</text>
+    </view>
+    <text class="hero-description">{{hero.description}}</text>
+    <button class="button journey-button" data-section="treasures" bindtap="scrollToSection">开启文物之旅 <text aria-hidden="true">↗</text></button>
+    <button class="hero-image-button" data-id="{{hero.detailId}}" bindtap="openPhoto" aria-label="放大查看青铜纵目面具">
+      <image class="hero-photo" src="{{hero.image}}" mode="aspectFill" aria-label="{{hero.alt}}" />
+      <text class="artifact-symbol" aria-hidden="true">⤢</text>
+    </button>
+    <text class="photo-caption">{{hero.caption}}</text>
+  </view>
+
+  <view id="about" class="section intro">
+    <text class="eyebrow">{{intro.eyebrow}}</text>
+    <text class="section-title" aria-role="heading">{{intro.title}}</text>
+    <text wx:for="{{intro.paragraphs}}" wx:key="*this" class="paragraph">{{item}}</text>
+    <view class="stats">
+      <view wx:for="{{intro.stats}}" wx:key="label" class="stat">
+        <text class="stat-value">{{item.value}}</text>
+        <text class="stat-label">{{item.label}}</text>
+      </view>
+    </view>
+    <text class="section-note">{{intro.note}}</text>
+  </view>
+
+  <view id="history" class="section timeline">
+    <text class="eyebrow">{{history.eyebrow}}</text>
+    <text class="section-title" aria-role="heading">{{history.title}}</text>
+    <text class="paragraph">{{history.description}}</text>
+    <scroll-view class="year-scroll" scroll-x show-scrollbar="{{false}}" aria-label="考古发现时间轴">
+      <view class="year-list">
+        <button wx:for="{{timeline}}" wx:key="year" class="year-tab {{activeYear === item.year ? 'is-active' : ''}}" data-year="{{item.year}}" bindtap="selectYear" aria-pressed="{{activeYear === item.year}}">
+          <text class="year-value">{{item.year}}{{item.yearSuffix}}</text>
+          <text class="year-label">{{item.short}}</text>
+        </button>
+      </view>
+    </scroll-view>
+    <view class="timeline-detail">
+      <text class="eyebrow">{{event.eyebrow}}</text>
+      <text class="section-title" aria-role="heading">{{event.title}}</text>
+      <text class="paragraph">{{event.body}}</text>
+      <button class="source-button" data-url="{{event.sourceUrl}}" bindtap="copyLink">复制史料链接</button>
+    </view>
+  </view>
+
+  <view id="treasures" class="section treasures">
+    <text class="eyebrow">{{gallery.eyebrow}}</text>
+    <text class="section-title" aria-role="heading">{{gallery.title}}</text>
+    <text class="paragraph">{{gallery.description}}</text>
+    <view class="filters" aria-label="按材质筛选文物">
+      <button wx:for="{{filters}}" wx:key="id" class="filter {{activeFilter === item.id ? 'is-active' : ''}}" data-filter="{{item.id}}" bindtap="selectFilter" aria-pressed="{{activeFilter === item.id}}">{{item.label}}</button>
+    </view>
+    <text class="gallery-count">展出 {{visibleArtifacts.length}} 件代表文物</text>
+    <view class="artifact-grid">
+      <button wx:for="{{visibleArtifacts}}" wx:key="id" class="artifact-card artifact-{{item.id}}" data-id="{{item.id}}" bindtap="openDetail" aria-label="查看{{item.name}}详情">
+        <view class="artifact-visual">
+          <image class="artifact-photo" src="{{item.image}}" mode="{{item.id === 'mask' ? 'aspectFill' : 'aspectFit'}}" lazy-load aria-label="{{item.alt}}" />
+          <text class="artifact-symbol" aria-hidden="true">↗</text>
+        </view>
+        <view class="artifact-meta">
+          <text>{{item.period}} / {{item.material}}</text>
+          <text class="artifact-name">{{item.name}}</text>
+        </view>
+      </button>
+    </view>
+  </view>
+
+  <view class="section tree">
+    <text class="eyebrow">{{tree.eyebrow}}</text>
+    <text class="section-title" aria-role="heading">{{tree.title}}</text>
+    <image class="tree-photo" src="{{tree.image}}" mode="aspectFit" lazy-load aria-label="{{tree.caption}}" />
+    <text class="photo-caption">{{tree.caption}}</text>
+    <text wx:for="{{tree.paragraphs}}" wx:key="*this" class="paragraph">{{item}}</text>
+    <view class="stats">
+      <view wx:for="{{tree.stats}}" wx:key="label" class="stat">
+        <text class="stat-value">{{item.value}}</text>
+        <text class="stat-label">{{item.label}}</text>
+      </view>
+    </view>
+    <button class="source-button" data-id="{{tree.detailId}}" bindtap="openDetail">走近青铜神树 <text aria-hidden="true">↗</text></button>
+  </view>
+
+  <view id="mysteries" class="section mysteries">
+    <text class="eyebrow">{{mysterySection.eyebrow}}</text>
+    <text class="section-title" aria-role="heading">{{mysterySection.title}}</text>
+    <text class="paragraph">{{mysterySection.description}}</text>
+    <view class="research-note">
+      <text class="eyebrow">{{mysterySection.researchTitle}}</text>
+      <text class="section-note">{{mysterySection.researchNote}}</text>
+    </view>
+    <view wx:for="{{mysteries}}" wx:key="id" class="mystery-row">
+      <button class="mystery-question" data-id="{{item.id}}" bindtap="toggleQuestion" aria-expanded="{{openedQuestions[item.id] || false}}">
+        <text>{{item.question}}</text>
+        <text aria-hidden="true">{{openedQuestions[item.id] ? '−' : '+'}}</text>
+      </button>
+      <view wx:if="{{openedQuestions[item.id]}}" class="mystery-answer">
+        <text class="paragraph">{{item.answer}}</text>
+        <text class="section-note">线索：{{item.source}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section closing">
+    <text class="eyebrow">{{closing.eyebrow}}</text>
+    <text class="section-title" aria-role="heading">{{closing.title}}</text>
+    <button class="button" data-url="{{closing.sourceUrl}}" bindtap="copyLink">{{closing.button}}</button>
+    <text class="photo-caption">{{closing.location}}</text>
+  </view>
+
+  <view class="footer">
+    <view class="footer-top">
+      <text class="footer-mark">与古蜀文明对望</text>
+      <button class="source-button" bindtap="scrollToTop">回到顶部 ↑</button>
+    </view>
+    <view class="credits">
+      <button class="credits-toggle" bindtap="toggleCredits" aria-expanded="{{creditsOpen}}">
+        <text>资料与图片来源</text>
+        <text aria-hidden="true">{{creditsOpen ? '−' : '+'}}</text>
+      </button>
+      <view wx:if="{{creditsOpen}}" class="source-list">
+        <text class="eyebrow">史实资料</text>
+        <button wx:for="{{references}}" wx:key="sourceUrl" class="credit-link" data-url="{{item.sourceUrl}}" bindtap="copyLink" aria-label="复制{{item.name}}链接">{{item.name}} ↗</button>
+        <text class="eyebrow">真实文物摄影</text>
+        <view wx:for="{{credits}}" wx:key="name" class="credit-row">
+          <button class="credit-link" data-url="{{item.sourceUrl}}" bindtap="copyLink" aria-label="复制{{item.name}}原图链接">{{item.name}} · {{item.author}} ↗</button>
+          <button class="credit-link" data-url="{{item.licenseUrl}}" bindtap="copyLink" aria-label="复制{{item.license}}许可链接">{{item.license}} 许可 ↗</button>
+          <text wx:if="{{item.notes}}" class="section-note">{{item.notes}}</text>
+        </view>
+      </view>
+    </view>
+    <text class="footer-note">独立制作的历史文化科普展览，非博物馆官方小程序。</text>
+  </view>
+
+  <view wx:if="{{detail}}" class="modal" aria-role="dialog" aria-label="{{detail.name}}">
+    <view class="modal-backdrop" bindtap="closeDetail" catchtouchmove="stopTouch" />
+    <scroll-view class="modal-sheet" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="modal-content">
+        <button class="icon-button modal-close" bindtap="closeDetail" aria-label="关闭文物详情">×</button>
+        <button class="modal-image-button" data-id="{{detail.id}}" bindtap="openPhoto" aria-label="放大查看{{detail.name}}">
+          <image class="modal-photo" src="{{detail.image}}" mode="aspectFit" aria-label="{{detail.alt}}" />
+          <text class="artifact-symbol" aria-hidden="true">⤢</text>
+        </button>
+        <text class="eyebrow">{{detail.period}} / {{detail.material}}</text>
+        <text class="modal-title" aria-role="heading">{{detail.name}}</text>
+        <text class="detail-caption">{{detail.caption}}</text>
+        <text class="paragraph">{{detail.description}}</text>
+        <view class="detail-fact">
+          <text class="stat-value">{{detail.measure}}</text>
+          <text class="stat-label">{{detail.measureLabel}}</text>
+        </view>
+        <text class="eyebrow">值得细看</text>
+        <text class="paragraph">{{detail.observe}}</text>
+        <text class="section-note">{{detail.note}}</text>
+        <button class="source-button" data-url="{{detail.sourceUrl}}" bindtap="copyLink">复制文物资料链接</button>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{photo}}" class="photo-overlay" aria-role="dialog" aria-label="{{photo.name}}大图">
+    <button class="icon-button photo-overlay-close" bindtap="closePhoto" aria-label="关闭文物大图">×</button>
+    <movable-area class="photo-stage" scale-area>
+      <movable-view class="photo-movable" direction="all" scale scale-min="{{1}}" scale-max="{{4}}">
+        <image class="photo-full" src="{{photo.image}}" mode="aspectFit" aria-label="{{photo.alt}}" />
+      </movable-view>
+    </movable-area>
+    <text class="photo-overlay-caption">{{photo.name}} · 双指缩放</text>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "pages": ["pages/exhibition/index"],
+  "window": {
+    "navigationBarTitleText": "三星堆 · 与古蜀文明对望",
+    "navigationBarBackgroundColor": "#f3f0e7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f0e7"
+  }
+}
