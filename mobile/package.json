@@ -7,7 +7,9 @@
     "start": "expo start --go",
     "android": "expo run:android",
     "export:android": "expo export --platform android",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "ios": "expo run:ios",
+    "export:ios": "expo export --platform ios"
   },
   "dependencies": {
     "expo": "~56.0.0",

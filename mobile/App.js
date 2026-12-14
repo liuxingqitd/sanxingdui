@@ -63,6 +63,9 @@ export default function App() {
             thirdPartyCookiesEnabled={false}
             allowFileAccess={false}
             mixedContentMode="never"
+            allowsInlineMediaPlayback
+            allowsBackForwardNavigationGestures
+            automaticallyAdjustContentInsets={false}
             mediaPlaybackRequiresUserAction={false}
             startInLoadingState
             renderLoading={() => <ActivityIndicator style={[StyleSheet.absoluteFill, styles.center]} size="large" color={light.accent} />}
@@ -80,6 +83,7 @@ export default function App() {
             onError={fail}
             onHttpError={fail}
             onRenderProcessGone={fail}
+            onContentProcessDidTerminate={fail}
           />
         )}
       </SafeAreaView>

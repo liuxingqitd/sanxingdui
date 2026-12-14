@@ -4,7 +4,8 @@
     "slug": "sanxingdui-android",
     "version": "1.0.1",
     "platforms": [
-      "android"
+      "android",
+      "ios"
     ],
     "icon": "./icon.png",
     "backgroundColor": "#f4f3ed",
@@ -34,6 +35,10 @@
       },
       "checkAutomatically": "ON_LOAD",
       "fallbackToCacheTimeout": 0
+    },
+    "ios": {
+      "bundleIdentifier": "com.liuxingqi.sanxingdui",
+      "buildNumber": "1"
     }
   }
 }
