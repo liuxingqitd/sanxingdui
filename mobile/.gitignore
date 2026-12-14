@@ -1,0 +1,11 @@
+.expo/
+android/
+ios/
+dist/
+*.apk
+*.aab
+*.jks
+*.keystore
+node_modules/
+.env
+.env.*
