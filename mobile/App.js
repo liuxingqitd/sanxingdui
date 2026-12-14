@@ -3,7 +3,9 @@ import { ActivityIndicator, Alert, BackHandler, Linking, Pressable, StatusBar, S
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { destination, dismissOverlay, observePage, siteRoot } from './navigation';
+import { applyTheme, dark as darkTheme, light } from './theme';
 
+const pageScript = applyTheme + observePage;
 const origin = siteRoot(process.env.EXPO_PUBLIC_SITE_URL || 'https://sanxingdui-expo.vercel.app');
 const source = { uri: origin + '/' };
 
@@ -63,10 +65,10 @@ export default function App() {
             mixedContentMode="never"
             mediaPlaybackRequiresUserAction={false}
             startInLoadingState
-            renderLoading={() => <ActivityIndicator style={[StyleSheet.absoluteFill, styles.center]} size="large" color="#365746" />}
+            renderLoading={() => <ActivityIndicator style={[StyleSheet.absoluteFill, styles.center]} size="large" color={light.accent} />}
             onLoadStart={() => { overlay.current = false; }}
             onNavigationStateChange={state => { history.current = state.canGoBack; }}
-            injectedJavaScript={observePage}
+            injectedJavaScript={pageScript}
             onMessage={({ nativeEvent }) => {
               if (destination(origin, nativeEvent.url) !== 'site') return;
               try {
@@ -86,11 +88,11 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#f4f3ed' },
-  dark: { backgroundColor: '#18221d' },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f4f3ed' },
-  title: { fontSize: 23, color: '#253a31', fontWeight: '600' },
-  hint: { marginTop: 12, color: '#626b62' },
-  button: { marginTop: 26, paddingHorizontal: 32, paddingVertical: 14, backgroundColor: '#365746', borderRadius: 4 },
-  label: { color: '#fff', fontSize: 16 }
+  screen: { flex: 1, backgroundColor: light.bg },
+  dark: { backgroundColor: darkTheme.bg },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: light.bg },
+  title: { fontSize: 23, color: light.ink, fontWeight: '600' },
+  hint: { marginTop: 12, color: light.muted },
+  button: { marginTop: 26, paddingHorizontal: 32, paddingVertical: 14, backgroundColor: light.accent, borderRadius: 4 },
+  label: { color: light['button-ink'], fontSize: 16 }
 });

@@ -2,8 +2,10 @@
   "expo": {
     "name": "三星堆",
     "slug": "sanxingdui-android",
-    "version": "1.0.0",
-    "platforms": ["android"],
+    "version": "1.0.1",
+    "platforms": [
+      "android"
+    ],
     "icon": "./icon.png",
     "backgroundColor": "#f4f3ed",
     "android": {
@@ -13,7 +15,25 @@
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.RECORD_AUDIO",
         "android.permission.SYSTEM_ALERT_WINDOW"
-      ]
+      ],
+      "versionCode": 2
+    },
+    "extra": {
+      "eas": {
+        "projectId": "e05abaf5-8a17-4828-8c52-f013cac6418f"
+      }
+    },
+    "owner": "liuxingqi",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/e05abaf5-8a17-4828-8c52-f013cac6418f",
+      "requestHeaders": {
+        "expo-channel-name": "preview"
+      },
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
     }
   }
 }

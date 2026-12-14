@@ -42,3 +42,16 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 - 无法加载网页时，恢复网络后点击“重新加载”。
 
 对外发布网页只需要仓库根目录的 `index.html`、`app.js`、`styles.css` 和 `assets/`。Vercel 项目为 `sanxingdui-expo`，与带账户功能的旧站点独立。
+
+## 测试 Expo 热更新
+
+使用 [Expo 项目](https://expo.dev/accounts/liuxingqi/projects/sanxingdui-android) 的 `preview` 通道。1.0.0 未包含更新模块，先安装一次 1.0.1 测试包。这个测试包内置青绿色，首次联网启动会在后台下载新配色。等下载完成，彻底关闭应用再打开，首页按钮变为朱砂红，浏览器里的展览仍为青绿色。
+
+要测试下一次更新，修改 `theme.js` 中的颜色，在 `mobile/` 下使用有该项目发布权限的 Expo 账号执行下列命令。更新会发给使用同一运行时版本的 Android 预览包。
+
+```sh
+npm test
+npx eas-cli update --channel preview --platform android --environment preview --message "修改展览主题色"
+```
+
+本地预览包与 EAS 构建均使用 `preview`。原生依赖或原生配置发生变化时，先改 `app.json` 的 `version`、递增 `android.versionCode`，再构建安装包。运行时版本跟随 `version`，避免旧包收到需要新原生模块的更新。
