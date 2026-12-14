@@ -1,6 +1,24 @@
 'use strict';
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const heroVideo = $('#hero-video');
+const videoToggle = $('.hero-video-toggle');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function playHeroVideo() { heroVideo.play().catch(() => {}); }
+function updateVideoToggle() {
+ videoToggle.setAttribute('aria-label', heroVideo.paused ? '播放首页视频' : '暂停首页视频');
+ videoToggle.firstElementChild.textContent = heroVideo.paused ? '▶' : '⏸';
+}
+videoToggle.hidden = false;
+videoToggle.addEventListener('click', () => {
+ if (heroVideo.paused) playHeroVideo();
+ else heroVideo.pause();
+});
+heroVideo.addEventListener('play', updateVideoToggle);
+heroVideo.addEventListener('pause', updateVideoToggle);
+heroVideo.addEventListener('error', () => { videoToggle.hidden = true; });
+reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) heroVideo.pause(); });
+if (!reducedMotion.matches) playHeroVideo();
 const historyData = {
  '1927': ['最初的发现', '一批玉石器，叩开古蜀之门', '广汉当地农民发现一批玉石器，三星堆逐渐进入学术视野。这里的首次发现年份采用三星堆博物馆现行简介中的1927年口径。'],
  '1934': ['科学发掘的起点', '从偶然相遇，到考古求证', '华西协合大学博物馆组织了三星堆遗址的首次科学考古发掘。此后历代考古工作者持续调查与发掘，逐步揭示这处遗址的文化面貌。'],

@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "三星堆",
+    "slug": "sanxingdui-android",
+    "version": "1.0.0",
+    "platforms": ["android"],
+    "icon": "./icon.png",
+    "backgroundColor": "#f4f3ed",
+    "android": {
+      "package": "com.liuxingqi.sanxingdui",
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    }
+  }
+}
